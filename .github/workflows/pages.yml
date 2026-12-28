@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
     runs-on: ${{ matrix.os }}
     steps:
-    - uses: actions/cache@6a8f10a4483037e17c0a9c0e83440d0985c6b0b6 # v5.0.5
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       name: Cache ~/.cabal/store
       with:
         path: ~/.cabal/store
