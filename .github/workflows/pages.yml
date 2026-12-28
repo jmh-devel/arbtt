@@ -16,15 +16,15 @@ jobs:
       fail-fast: false
     runs-on: ${{ matrix.os }}
     steps:
-    - uses: actions/cache@v1
+    - uses: actions/cache@6a8f10a4483037e17c0a9c0e83440d0985c6b0b6 # v5.0.5
       name: Cache ~/.cabal/store
       with:
         path: ~/.cabal/store
         key: cabal-store-${{ runner.os }}-${{ matrix.ghc }}-${{ hashFiles('arbtt.cabal') }}
         restore-keys: cabal-store-${{ runner.os }}-${{ matrix.ghc }}-
 
-    - uses: actions/checkout@v2
-    - uses: haskell/actions/setup@v1
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: haskell/actions/setup@a4ad32dbde5324e3c4ebed7d8e4cd8b94c3ed28e # v1
       with:
         ghc-version: ${{ matrix.ghc }}
 
@@ -39,7 +39,7 @@ jobs:
   docs:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - run: sudo apt-get install xsltproc docbook-xsl
     - name: Build
       run: |
@@ -49,7 +49,7 @@ jobs:
         touch website/.nojekyll
     - name: Deploy to Github Pages
       if: github.ref == 'refs/heads/master'
-      uses: JamesIves/github-pages-deploy-action@4.1.3
+      uses: JamesIves/github-pages-deploy-action@93065a8b71cd5d57c379528f7a43a2e38d908af0 # 4.1.3
       with:
         BRANCH: gh-pages
         FOLDER: website
