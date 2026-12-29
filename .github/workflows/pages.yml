@@ -5,41 +5,39 @@ jobs:
     strategy:
       matrix:
         ghc:
-        - '8.6.5'
-        - '8.8.4'
-        - '8.10.7'
-        - '9.0.1'
-        - '9.2.1'
+        - '9.2.8'
+        - '9.4.8'
         os:
-        - ubuntu-latest
+        - ubuntu-24.04
         # TODO: - windows-latest
       fail-fast: false
     runs-on: ${{ matrix.os }}
     steps:
-    - uses: actions/cache@v1
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       name: Cache ~/.cabal/store
       with:
         path: ~/.cabal/store
         key: cabal-store-${{ runner.os }}-${{ matrix.ghc }}-${{ hashFiles('arbtt.cabal') }}
         restore-keys: cabal-store-${{ runner.os }}-${{ matrix.ghc }}-
 
-    - uses: actions/checkout@v2
-    - uses: haskell/actions/setup@v1
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: haskell-actions/setup@9f3ac506801e8cf9661c4418b85eac599d33e426 # v2.13.1
       with:
         ghc-version: ${{ matrix.ghc }}
+        cabal-version: '3.10.3.0'
 
     - if: runner.os == 'Linux'
       run: sudo apt-get install libxss-dev libx11-dev libxrandr-dev libxinerama-dev
     - name: Build
       run: |
         cabal update
-        cabal build -w ghc-${{ matrix.ghc }}
-        cabal test -w ghc-${{ matrix.ghc }}
+        cabal build --constraint="pcre-light < 0.4.1" -w ghc-${{ matrix.ghc }}
+        cabal test --constraint="pcre-light < 0.4.1" -w ghc-${{ matrix.ghc }}
 
   docs:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - run: sudo apt-get install xsltproc docbook-xsl
     - name: Build
       run: |
@@ -49,7 +47,7 @@ jobs:
         touch website/.nojekyll
     - name: Deploy to Github Pages
       if: github.ref == 'refs/heads/master'
-      uses: JamesIves/github-pages-deploy-action@4.1.3
+      uses: JamesIves/github-pages-deploy-action@93065a8b71cd5d57c379528f7a43a2e38d908af0 # 4.1.3
       with:
         BRANCH: gh-pages
         FOLDER: website
