@@ -31,8 +31,8 @@ jobs:
     - name: Build
       run: |
         cabal update
-        cabal build -w ghc-${{ matrix.ghc }}
-        cabal test -w ghc-${{ matrix.ghc }}
+        cabal build --constraint="pcre-light < 0.4.1" -w ghc-${{ matrix.ghc }}
+        cabal test --constraint="pcre-light < 0.4.1" -w ghc-${{ matrix.ghc }}
 
   docs:
     runs-on: ubuntu-latest
